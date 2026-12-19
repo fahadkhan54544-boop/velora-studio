@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.velorawebstores.com/sitemap.xml
+Sitemap: https://seasons.velorawebstores.com/sitemap.xml
