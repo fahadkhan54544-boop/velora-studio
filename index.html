@@ -316,6 +316,7 @@ footer{padding-bottom:92px}
 (function(){
 var stack=document.getElementById("veloraFloat");
 var book=document.getElementById("veloraBook");
+  
 var topBtn=document.getElementById("veloraTop");
 var chat=document.getElementById("vchatBtn");
 if(chat&&stack&&book){chat.setAttribute("aria-label","Open Velora automated assistant chat");chat.title="Velora Assistant (automated, not a human) — May I help you?";stack.insertBefore(chat,book);}
@@ -332,3 +333,4 @@ topBtn.addEventListener("click",function(){var reduce=window.matchMedia("(prefer
 <script>(function(){var greet=null;document.querySelectorAll("button,div").forEach(function(el){var t=(el.textContent||"").trim();if(!greet&&t.indexOf("May I help you?")===0&&t.length<40&&el.id!=="vchatBtn")greet=el;});if(greet){greet.style.setProperty("position","fixed","important");greet.style.setProperty("bottom","182px","important");greet.style.setProperty("right","16px","important");greet.style.setProperty("left","auto","important");greet.style.setProperty("opacity","1","important");greet.style.setProperty("visibility","visible","important");greet.style.setProperty("z-index","9991","important");}})();</script>
 
 <script>(function(){var greet=null;document.querySelectorAll("button,div").forEach(function(el){var t=(el.textContent||"").trim();if(!greet&&t.indexOf("May I help you?")===0&&t.length<40&&el.id!=="vchatBtn")greet=el;});if(!greet)return;function place(){greet.style.setProperty("bottom",window.scrollY>420?"182px":"126px","important");}window.addEventListener("scroll",place,{passive:true});place();})();</script>
+<script>(function(){var stack=document.getElementById("veloraFloat");var greet=null;document.querySelectorAll("button,div").forEach(function(el){var t=(el.textContent||"").trim();if(!greet&&t.indexOf("May I help you?")===0&&t.length<40&&el.id!=="vchatBtn")greet=el;});function countryOpen(){var found=false;document.querySelectorAll('[role="dialog"],dialog').forEach(function(d){if((d.textContent||"").indexOf("Choose your country")>-1){var s=getComputedStyle(d);var r=d.getBoundingClientRect();if(s.display!=="none"&&s.visibility!=="hidden"&&parseFloat(s.opacity)>0&&r.width>0&&r.height>0)found=true;}});return found;}function sync(){var hide=countryOpen();[stack,greet].forEach(function(el){if(!el)return;el.style.setProperty("visibility",hide?"hidden":"visible","important");el.style.setProperty("pointer-events",hide?"none":"auto","important");});}sync();setInterval(sync,250);})();</script>
